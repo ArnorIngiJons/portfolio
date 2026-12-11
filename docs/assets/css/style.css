@@ -19,6 +19,15 @@
   --max: 1680px;
   --header-h: 4.5rem;
 
+  /* Rounded corners use continuous curvature, as in Apple's UI: a superellipse
+     corner whose curvature eases into the straight edge instead of jumping.
+     superellipse(1) is a plain circular arc, superellipse(2) = squircle; 1.5 is
+     close to Apple's ~60 % corner smoothing while pills still read as pills.
+     Browsers without `corner-shape` fall back to ordinary circular corners. */
+  --radius-pill: 999px;
+  --radius-sm: 4px;
+  --corner: superellipse(1.5);
+
   --fs-sm: 0.8125rem;
   --fs-base: 1rem;
   --fs-lg: clamp(1.125rem, 1.45vw, 1.375rem);
@@ -61,7 +70,7 @@ p { margin: 0 0 1em; }
 
 ul { margin: 0; padding: 0; list-style: none; }
 
-code { font-size: 0.9em; background: var(--bg-soft); padding: 0.1em 0.35em; border-radius: 3px; }
+code { font-size: 0.9em; background: var(--bg-soft); padding: 0.1em 0.35em; border-radius: var(--radius-sm); corner-shape: var(--corner); }
 
 :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 
@@ -256,7 +265,7 @@ code { font-size: 0.9em; background: var(--bg-soft); padding: 0.1em 0.35em; bord
 .chip {
   font: inherit; font-size: var(--fs-sm);
   padding: 0.35rem 0.85rem;
-  border: 1px solid var(--line); border-radius: 999px;
+  border: 1px solid var(--line); border-radius: var(--radius-pill); corner-shape: var(--corner);
   background: none; color: var(--muted); cursor: pointer;
   transition: color 0.2s, border-color 0.2s, background 0.2s;
 }
@@ -392,7 +401,7 @@ code { font-size: 0.9em; background: var(--bg-soft); padding: 0.1em 0.35em; bord
 .skill-group + .skill-group { margin-top: 1.25rem; }
 .skill-group h3 { font-size: 0.9375rem; font-weight: 600; margin-bottom: 0.5rem; }
 .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-.tags li { font-size: var(--fs-sm); padding: 0.2rem 0.65rem; border: 1px solid var(--line); border-radius: 999px; }
+.tags li { font-size: var(--fs-sm); padding: 0.2rem 0.65rem; border: 1px solid var(--line); border-radius: var(--radius-pill); corner-shape: var(--corner); }
 
 .cv-section + .cv-section { margin-top: clamp(2.5rem, 5vw, 4rem); }
 .cv-section > .label { margin-bottom: 1rem; }
