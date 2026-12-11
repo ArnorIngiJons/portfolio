@@ -19,6 +19,9 @@
   --max: 1680px;
   --header-h: 4.5rem;
 
+  /* One proportion for every project image frame (cards, home, galleries) */
+  --img-ratio: 4 / 3;
+
   /* Buttons follow apple.com: true capsules (border-radius 980px with plain
      round ends). A capsule's semicircular ends already blend smoothly into its
      straight sides, so no superellipse is applied to pills; `--corner` is kept
@@ -214,7 +217,7 @@ code { font-size: 0.9em; background: var(--bg-soft); padding: 0.1em 0.35em; bord
 
 .card-media {
   position: relative; overflow: hidden;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: var(--img-ratio);
   background: var(--bg-soft);
 }
 .card-media img {
@@ -234,7 +237,7 @@ code { font-size: 0.9em; background: var(--bg-soft); padding: 0.1em 0.35em; bord
 
 .feature-media {
   display: block; position: relative; overflow: hidden;
-  aspect-ratio: 4 / 3; background: var(--bg-soft);
+  aspect-ratio: var(--img-ratio); background: var(--bg-soft);
 }
 .feature-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
 .feature:hover .feature-media img { transform: scale(1.03); }
@@ -339,27 +342,27 @@ code { font-size: 0.9em; background: var(--bg-soft); padding: 0.1em 0.35em; bord
 .tech-item h3 { font-size: var(--fs-base); font-weight: 600; margin-bottom: 0.5rem; }
 .tech-item p { color: var(--muted); font-size: 0.9375rem; margin: 0; }
 
-/* Galleries */
-.gallery { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem) var(--gap); }
+/* Galleries: every tile has the same size and proportion (--img-ratio).
+   Renders/photos are cropped to fill; drawings are shown whole inside it. */
+.gallery {
+  display: grid; gap: clamp(1.5rem, 3vw, 2.5rem) var(--gap);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+}
 .gallery figure { margin: 0; }
-.gallery-media { display: block; position: relative; overflow: hidden; background: var(--bg-soft); cursor: zoom-in; }
+.gallery-media {
+  display: block; position: relative; overflow: hidden;
+  aspect-ratio: var(--img-ratio); background: var(--bg-soft); cursor: zoom-in;
+}
 .gallery-media img { width: 100%; height: 100%; transition: transform 0.9s var(--ease), opacity 0.3s; }
 .gallery figcaption { font-size: var(--fs-sm); color: var(--muted); margin-top: 0.6rem; }
 .gallery figcaption strong { color: var(--text); font-weight: 500; margin-right: 0.5em; }
 
-/* Renders and photos: large imagery, first image full width */
-.gallery--images .gallery-media { aspect-ratio: 3 / 2; }
+/* Renders and photos: cropped to fill the tile */
 .gallery--images .gallery-media img { object-fit: cover; }
 .gallery--images .gallery-media:hover img { transform: scale(1.02); }
-@media (min-width: 760px) {
-  .gallery--images { grid-template-columns: repeat(2, 1fr); }
-  .gallery--images figure:first-child { grid-column: 1 / -1; }
-  .gallery--images figure:first-child .gallery-media { aspect-ratio: 16 / 9; }
-}
 
-/* Drawings: ISO sheet proportion (√2), shown whole on a soft paper tone */
-.gallery--drawings { grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); }
-.gallery--drawings .gallery-media { aspect-ratio: 1.414 / 1; padding: 4%; }
+/* Drawings: shown whole on a soft paper tone (never cropped) */
+.gallery--drawings .gallery-media { padding: 4%; }
 .gallery--drawings .gallery-media img { object-fit: contain; mix-blend-mode: multiply; }
 .gallery--drawings .gallery-media:hover img { opacity: 0.8; }
 
