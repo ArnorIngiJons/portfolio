@@ -19,14 +19,13 @@
   --max: 1680px;
   --header-h: 4.5rem;
 
-  /* Rounded corners use continuous curvature, as in Apple's UI: a superellipse
-     corner whose curvature eases into the straight edge instead of jumping.
-     superellipse(1) is a plain circular arc, superellipse(2) = squircle; 1.5 is
-     close to Apple's ~60 % corner smoothing while pills still read as pills.
-     Browsers without `corner-shape` fall back to ordinary circular corners. */
-  --radius-pill: 999px;
+  /* Buttons follow apple.com: true capsules (border-radius 980px with plain
+     round ends). A capsule's semicircular ends already blend smoothly into its
+     straight sides, so no superellipse is applied to pills; `--corner` is kept
+     for any future rounded rectangles (cards, inputs). */
+  --radius-pill: 980px;
   --radius-sm: 4px;
-  --corner: superellipse(1.5);
+  --corner: round;
 
   --fs-sm: 0.8125rem;
   --fs-base: 1rem;
