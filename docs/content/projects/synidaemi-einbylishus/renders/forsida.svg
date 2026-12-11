@@ -1,0 +1,12 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='1200' viewBox='0 0 1600 1200'>
+  <defs><linearGradient id='s' x1='0' y1='0' x2='0' y2='1'>
+    <stop offset='0' stop-color='#cfd8dd'/><stop offset='1' stop-color='#f6f5f1'/></linearGradient></defs>
+  <rect width='1600' height='1200' fill='url(#s)'/>
+  <rect y='760' width='1600' height='440' fill='#c9c6b8'/>
+  
+  <polygon points="520,760 520,520 800,380 1080,520 1080,760" fill='#e9e4da'/>
+  <polygon points="800,380 1080,520 1080,760 1160,720 1160,500 880,360" fill='#b9ad98'/>
+  <rect x='600' y='600' width='140' height='160' fill='#2b2f33' opacity='.75'/>
+  <rect x='860' y='580' width='160' height='90' fill='#2b2f33' opacity='.75'/>
+  <text x='48' y='1152' font-family='Segoe UI, Arial, sans-serif' font-size='26' fill='#3b3b3b' opacity='.6'>STAÐGENGILL · ÞRÍVÍDDARMYND</text>
+</svg>

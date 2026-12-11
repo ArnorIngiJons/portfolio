@@ -1,0 +1,79 @@
+{
+  "published": true,
+  "featured": true,
+  "order": 0,
+  "title": "Skipholt 37",
+  "year": 2026,
+  "location": "Skipholt 37, Reykjavík",
+  "category": "Endurbætur",
+  "status": "Námsverkefni",
+  "area_m2": 3491.6,
+  "context": "Hópverkefni í byggingafræði við Háskólann í Reykjavík",
+  "summary": "Breyting á atvinnuhúsnæði frá 1964 í 21 íbúð með verslun og kaffihúsi á jarðhæð. Inndregin, létt fjórða hæð, svalagangur og ný tígulmynstruð álklæðning. Verkið náði frá frumhönnun til útboðsgagna.",
+  "description": [
+    "Skipholt 37 er steinsteypt grindarhús frá 1964, fimm hæðir að kjallara meðtöldum, á horni Skipholts og Bolholts. Efri hæðirnar hýstu áður kennslustarfsemi og stóðu auðar. Markmiðið var að gefa byggingunni nýtt hlutverk sem fjölbreytt og vandað íbúðarhúsnæði, með áherslu á dagsbirtu, gæði íbúða og tengsl við útirými. Verslun og þjónusta, þar á meðal kaffihús, heldur áfram á jarðhæð.",
+    "Unnið var út frá núverandi formi og burðarvirki hússins en innra skipulag endurhugsað frá grunni. Íbúðirnar eru 21: tvær stúdíóíbúðir, sex tveggja herbergja, níu þriggja herbergja og fjórar fjögurra herbergja. Hringstiginn var varðveittur sem einkennandi þáttur. Nýr svalagangur á norðurhlið myndar brýr inn í íbúðirnar, og timburrimlar skapa næði milli svala og við svalaganginn. Fjórða hæðin er inndregin og byggð með léttu burðarkerfi og torfþaki.",
+    "Húsið er einangrað að utan og klætt ljósri, loftræstri álklæðningu í tíglamynstri. Á lóðinni eru 31 bílastæði, leik- og dvalarsvæði sunnan við húsið, blágrænar ofanvatnslausnir og djúpgámar.",
+    "Verkefnið var unnið í fjögurra manna hópi og fór í gegnum fimm fasa: frumhönnun með ástandsskýrslu, forhönnun með greiningum (bruni, burðarþol, hljóð, lagnir, ljósvist, rými, sorp og orka), aðaluppdrætti, verkteikningar og útboðsgögn með kostnaðar- og tímaáætlun."
+  ],
+  "role": "Hönnun í fjögurra manna hópi",
+  "responsibilities": [
+    "Landlíkan og lóð í frumhönnun",
+    "Burðargreining",
+    "Rýmisgreining: aðgengi og kröfur byggingarreglugerðar",
+    "Ljósvistar- og dagsbirtugreining",
+    "Deiliteikningar ásamt hópnum"
+  ],
+  "technical": [
+    { "title": "Létt, inndregin fjórða hæð", "text": "Timburgrind með límtrésperrum og stálsúlum. Álag flutt niður í núverandi steypt burðarvirki, sem er styrkt eftir þörfum." },
+    { "title": "Einangrun að utan og loftræst klæðning", "text": "125 mm steinull á steypta útveggi og tígulmynstruð álklæðning í flokki A2-s1,d0. U-gildi reiknuð samkvæmt ÍST 66." },
+    { "title": "Grænt þak", "text": "Flatt timburþak með torfþekju, EPS-einangrun, steinull og PVC-dúk. U = 0,17 W/m²K." },
+    { "title": "Svalagangur", "text": "Studdur af súlum og tengdur meginburðarvirki. Timburrimlar veita íbúum næði og skjól." },
+    { "title": "Brunahönnun", "text": "Hver íbúð er sjálfstætt EI90 brunahólf. Stigahúsið er EI60 brunahólf með brunastúku. Eldvarnarveggur REI120-M." },
+    { "title": "Hljóðvist", "text": "R′w ≥ 55 dB milli íbúða og L′n,w ≤ 53 dB. Skilveggir úr 230 mm steinsteypu. Gluggar að svalagangi Rw ≥ 34 dB." },
+    { "title": "Lagnir og upphitun", "text": "Gólfhiti í rásuðum Fermacell-plötum ofan á eldri steyptar plötur. Lagnir í lagnaveggjum við baðherbergi." },
+    { "title": "Lóð", "text": "Blágrænar ofanvatnslausnir, snjóbræðsla á gönguleiðum og fimm djúpgámar." }
+  ],
+  "software": ["Revit"],
+  "cover": "renders/asynd-ad-framan.jpg",
+  "cover_caption": "Skipholt 37: ásýnd frá Skipholti",
+  "drawings": [
+    { "file": "teikningar/samkeppnisplans-1.jpg", "type": "Kynningarplans", "caption": "Samkeppnisplans 1: staðhættir, afstaða og útlit" },
+    { "file": "teikningar/samkeppnisplans-2.jpg", "type": "Kynningarplans", "caption": "Samkeppnisplans 2: grunnmyndir fyrir og eftir" },
+    { "file": "teikningar/samkeppnisplans-3.jpg", "type": "Kynningarplans", "caption": "Samkeppnisplans 3: íbúðaskipting og áætlanir" },
+    { "file": "teikningar/adaluppdrattur-01.jpg", "type": "Afstöðumynd", "caption": "Afstöðumynd og byggingarlýsing" },
+    { "file": "teikningar/adaluppdrattur-02.jpg", "type": "Grunnmynd", "scale": "1:100", "caption": "Kjallari" },
+    { "file": "teikningar/adaluppdrattur-03.jpg", "type": "Grunnmynd", "scale": "1:100", "caption": "1. hæð" },
+    { "file": "teikningar/adaluppdrattur-04.jpg", "type": "Grunnmynd", "scale": "1:100", "caption": "2. hæð" },
+    { "file": "teikningar/adaluppdrattur-05.jpg", "type": "Grunnmynd", "scale": "1:100", "caption": "3. hæð" },
+    { "file": "teikningar/adaluppdrattur-06.jpg", "type": "Grunnmynd", "scale": "1:100", "caption": "4. hæð" },
+    { "file": "teikningar/adaluppdrattur-07.jpg", "type": "Snið", "scale": "1:100", "caption": "Þversnið 1" },
+    { "file": "teikningar/adaluppdrattur-08.jpg", "type": "Snið", "scale": "1:100", "caption": "Þversnið 2 og 3" },
+    { "file": "teikningar/adaluppdrattur-09.jpg", "type": "Útlit", "scale": "1:100", "caption": "Austur og norður" },
+    { "file": "teikningar/adaluppdrattur-10.jpg", "type": "Útlit", "scale": "1:100", "caption": "Suður og vestur" },
+    { "file": "teikningar/deili-01.jpg", "type": "Deili", "scale": "1:5", "caption": "Þakkantur" },
+    { "file": "teikningar/deili-02.jpg", "type": "Deili", "scale": "1:5", "caption": "Útveggur og þakkantur" },
+    { "file": "teikningar/deili-10.jpg", "type": "Deili", "scale": "1:5", "caption": "Þaksvalir, uppbyggt gólf" },
+    { "file": "teikningar/deili-08.jpg", "type": "Deili", "scale": "1:5", "caption": "Svalahandrið á þaksvölum" },
+    { "file": "teikningar/deili-11.jpg", "type": "Deili", "scale": "1:5", "caption": "Svalagangur við útvegg" },
+    { "file": "teikningar/deili-09.jpg", "type": "Deili", "scale": "1:5", "caption": "Viðarrimlar á svalagangi" },
+    { "file": "teikningar/rymisgreining.jpg", "type": "Greining", "scale": "1:200", "caption": "Rýmisgreining" },
+    { "file": "teikningar/ljosvist.jpg", "type": "Greining", "scale": "1:100", "caption": "Ljósvistargreining" }
+  ],
+  "renders": [
+    { "file": "renders/perspektiv-fuglasyn.jpg", "caption": "Fuglasýn úr suðri" },
+    { "file": "renders/perspektiv-skipholt.jpg", "caption": "Séð frá Skipholti" },
+    { "file": "renders/perspektiv-bolholt.jpg", "caption": "Séð frá Bolholti" },
+    { "file": "renders/perspektiv-bakgardur.jpg", "caption": "Séð úr bakgarði" },
+    { "file": "renders/asynd-ad-aftan.jpg", "caption": "Bakhlið með svalagangi" },
+    { "file": "renders/penthouse.jpg", "caption": "Alrými í þakíbúð á 4. hæð" },
+    { "file": "renders/lokalikan-hvitt.jpg", "caption": "Líkan af endanlegri byggingu" },
+    { "file": "renders/fyrir-breytingar.jpg", "caption": "Húsið fyrir breytingar" }
+  ],
+  "photos": [],
+  "documents": [
+    { "file": "skjol/byggingarlysing.pdf", "title": "Byggingarlýsing", "description": "Aðaluppdrættir, 10 bls." },
+    { "file": "skjol/astandsskyrsla.pdf", "title": "Ástandsskýrsla", "description": "Frumhönnun, 7 bls." },
+    { "file": "skjol/ljosvistargreining.pdf", "title": "Ljósvistargreining", "description": "Forhönnun, 4 blöð" }
+  ]
+}

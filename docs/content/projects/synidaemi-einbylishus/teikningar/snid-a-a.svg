@@ -1,0 +1,15 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1414' height='1000' viewBox='0 0 1414 1000'>
+  <rect width='1414' height='1000' fill='#fff'/>
+  <rect x='30' y='30' width='1354' height='940' fill='none' stroke='#151515' stroke-width='2'/>
+  <rect x='984' y='830' width='400' height='140' fill='none' stroke='#151515' stroke-width='1.5'/>
+  <line x1='984' y1='890' x2='1384' y2='890' stroke='#151515'/>
+  <text x='1004' y='872' font-family='Segoe UI, Arial, sans-serif' font-size='26' fill='#151515'>Snið A-A</text>
+  <text x='1004' y='930' font-family='Segoe UI, Arial, sans-serif' font-size='18' fill='#555'>Mkv. 1:100 · Staðgengill</text>
+  <line x1='100' y1='700' x2='1300' y2='700' stroke='#151515' stroke-width='3'/>
+  <path d='M240 700 V330 L640 160 L1040 330 V700' fill='none' stroke='#151515' stroke-width='10'/>
+  <path d='M240 470 H1040 M240 700 H1040' stroke='#151515' stroke-width='12'/>
+  <path d='M240 760 H1040 V700 M240 700 V760' fill='none' stroke='#151515' stroke-width='4'/>
+  <line x1='1080' y1='330' x2='1160' y2='330' stroke='#151515'/><path d='M1150 320 l10 10 l-10 10' fill='none' stroke='#151515'/>
+  <line x1='1080' y1='470' x2='1160' y2='470' stroke='#151515'/><path d='M1150 460 l10 10 l-10 10' fill='none' stroke='#151515'/>
+  <line x1='1080' y1='700' x2='1160' y2='700' stroke='#151515'/><path d='M1150 690 l10 10 l-10 10' fill='none' stroke='#151515'/>
+</svg>

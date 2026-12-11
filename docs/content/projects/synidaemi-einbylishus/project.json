@@ -1,0 +1,92 @@
+{
+  "published": true,
+  "featured": true,
+  "order": 1,
+  "title": "Sýnidæmi: Einbýlishús",
+  "year": 2025,
+  "location": "Staðsetning",
+  "category": "Íbúðarhúsnæði",
+  "status": "Lokið",
+  "client": "Einkaaðili",
+  "area_m2": 210,
+  "context": "Starf hjá arkitektastofu",
+  "summary": "Sýnidæmi sem sýnir hvernig verkefni birtist. Skiptu því út fyrir raunverulegt verkefni.",
+  "description": [
+    "Hér kemur lýsing á verkefninu: forsendur, staðhættir, hugmyndin að baki hönnuninni og hvernig hún þróaðist.",
+    "Önnur efnisgrein getur fjallað um efnisval, burðarvirki, orkunotkun eða annað sem einkennir verkefnið."
+  ],
+  "role": "Hönnun og gerð aðaluppdrátta",
+  "responsibilities": [
+    "Aðaluppdrættir og skráningartafla",
+    "Deiliteikningar af útveggjum og þaki",
+    "Samræming við burðarþols- og lagnahönnuði"
+  ],
+  "technical": [
+    {
+      "title": "Timburgrind með loftaðri klæðningu",
+      "text": "Stutt lýsing á útveggjagerð, einangrun og rakavörn."
+    },
+    {
+      "title": "Varmatapsútreikningar",
+      "text": "U-gildi útveggja og þaks reiknuð samkvæmt ÍST 66."
+    },
+    {
+      "title": "BIM-líkan",
+      "text": "Allt húsið teiknað í Revit og teikningar unnar úr líkaninu."
+    }
+  ],
+  "software": [
+    "Revit",
+    "AutoCAD",
+    "Enscape"
+  ],
+  "collaborators": [
+    {
+      "name": "Nafn arkitekts",
+      "role": "Arkitekt"
+    },
+    {
+      "name": "Nafn verkfræðistofu",
+      "role": "Burðarþol og lagnir"
+    }
+  ],
+  "cover": "renders/forsida.svg",
+  "drawings": [
+    {
+      "file": "teikningar/grunnmynd-1h.svg",
+      "type": "Grunnmynd",
+      "scale": "1:100",
+      "caption": "Grunnmynd 1. hæðar"
+    },
+    {
+      "file": "teikningar/snid-a-a.svg",
+      "type": "Snið",
+      "scale": "1:100",
+      "caption": "Snið A-A"
+    },
+    {
+      "file": "teikningar/utlit-sudur.svg",
+      "type": "Útlit",
+      "scale": "1:100",
+      "caption": "Útlit til suðurs"
+    }
+  ],
+  "renders": [
+    {
+      "file": "renders/thrivid-01.svg",
+      "caption": "Þrívíddarmynd 1"
+    },
+    {
+      "file": "renders/thrivid-02.svg",
+      "caption": "Þrívíddarmynd 2"
+    }
+  ],
+  "photos": [],
+  "documents": [
+    {
+      "file": "skjol/teikningasett.pdf",
+      "title": "Teikningasett",
+      "description": "Aðaluppdrættir, PDF"
+    }
+  ]
+}

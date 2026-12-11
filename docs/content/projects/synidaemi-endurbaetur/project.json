@@ -1,0 +1,27 @@
+{
+  "published": true,
+  "featured": true,
+  "order": 4,
+  "title": "Sýnidæmi: Endurbætur á fjölbýlishúsi",
+  "year": 2022,
+  "location": "Staðsetning",
+  "category": "Endurbætur",
+  "status": "Lokið",
+  "summary": "Sýnidæmi um lítið verkefni: aðeins forsíðumynd og ein teikning.",
+  "role": "Ástandsmat og útboðsteikningar",
+  "software": [
+    "AutoCAD"
+  ],
+  "cover": "renders/forsida.svg",
+  "drawings": [
+    {
+      "file": "teikningar/utlit.svg",
+      "type": "Útlit",
+      "scale": "1:100",
+      "caption": "Útlit, fyrir og eftir"
+    }
+  ],
+  "renders": [],
+  "photos": [],
+  "documents": []
+}

@@ -1,0 +1,11 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='1200' viewBox='0 0 1600 1200'>
+  <defs><linearGradient id='s' x1='0' y1='0' x2='0' y2='1'>
+    <stop offset='0' stop-color='#d9dcd6'/><stop offset='1' stop-color='#f6f5f1'/></linearGradient></defs>
+  <rect width='1600' height='1200' fill='url(#s)'/>
+  <rect y='760' width='1600' height='440' fill='#c4c0b4'/>
+  
+  <polygon points="460,780 460,480 640,340 820,480 820,780" fill='#e6e1d6'/>
+  <polygon points="820,780 820,480 1000,340 1180,480 1180,780" fill='#a9a08f'/>
+  <rect x='500' y='560' width='90' height='130' fill='#2b2f33' opacity='.7'/><rect x='680' y='560' width='90' height='130' fill='#2b2f33' opacity='.7'/><rect x='860' y='560' width='90' height='130' fill='#2b2f33' opacity='.7'/><rect x='1040' y='560' width='90' height='130' fill='#2b2f33' opacity='.7'/>
+  <text x='48' y='1152' font-family='Segoe UI, Arial, sans-serif' font-size='26' fill='#3b3b3b' opacity='.6'>STAÐGENGILL · ÞRÍVÍDDARMYND</text>
+</svg>

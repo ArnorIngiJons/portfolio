@@ -1,0 +1,13 @@
+{
+  "name": "Arnór Ingi Jónsson",
+  "role": "Byggingafræðingur",
+  "location": "Reykjavík",
+  "tagline": "Byggingafræði þar sem hönnun, tækni og framkvæmd mætast.",
+  "intro": "Stutt kynning í einni til tveimur setningum: hver þú ert, hvað þú gerir og hvað einkennir vinnuna þína.",
+  "about": "Nokkrar setningar um bakgrunn þinn, áherslur og hvers konar verkefnum þú hefur unnið að. Þessi texti birtist á forsíðunni.",
+  "email": "netfang@daemi.is",
+  "phone": "+354 000 0000",
+  "links": [
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/" }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "published": true,
+  "featured": true,
+  "order": 3,
+  "title": "Sýnidæmi: Námsverkefni",
+  "year": 2023,
+  "location": "Staðsetning",
+  "category": "Námsverkefni",
+  "status": "Námsverkefni",
+  "context": "Lokaverkefni í byggingafræði",
+  "summary": "Sýnidæmi um námsverkefni með afstöðumynd og ljósmyndum af líkani.",
+  "description": "Lýsing á verkefninu og helstu niðurstöðum.",
+  "role": "Höfundur",
+  "software": [
+    "ArchiCAD",
+    "Twinmotion",
+    "SketchUp"
+  ],
+  "cover": "renders/forsida.svg",
+  "drawings": [
+    {
+      "file": "teikningar/afstodumynd.svg",
+      "type": "Afstöðumynd",
+      "scale": "1:500",
+      "caption": "Afstöðumynd"
+    },
+    {
+      "file": "teikningar/snid.svg",
+      "type": "Snið",
+      "scale": "1:100",
+      "caption": "Snið"
+    }
+  ],
+  "renders": [],
+  "photos": [
+    {
+      "file": "myndir/likan-01.svg",
+      "caption": "Ljósmynd af líkani 1"
+    },
+    {
+      "file": "myndir/likan-02.svg",
+      "caption": "Ljósmynd af líkani 2"
+    }
+  ],
+  "documents": []
+}

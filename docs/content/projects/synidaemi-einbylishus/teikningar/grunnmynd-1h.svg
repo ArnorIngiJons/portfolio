@@ -1,0 +1,28 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1414' height='1000' viewBox='0 0 1414 1000'>
+  <rect width='1414' height='1000' fill='#fff'/>
+  <rect x='30' y='30' width='1354' height='940' fill='none' stroke='#151515' stroke-width='2'/>
+  <rect x='984' y='830' width='400' height='140' fill='none' stroke='#151515' stroke-width='1.5'/>
+  <line x1='984' y1='890' x2='1384' y2='890' stroke='#151515'/>
+  <text x='1004' y='872' font-family='Segoe UI, Arial, sans-serif' font-size='26' fill='#151515'>Grunnmynd 1. hæðar</text>
+  <text x='1004' y='930' font-family='Segoe UI, Arial, sans-serif' font-size='18' fill='#555'>Mkv. 1:100 · Staðgengill</text>
+  <line x1='200' y1='120' x2='200' y2='780' stroke='#999' stroke-dasharray='14 6 2 6'/>
+  <circle cx='200' cy='100' r='18' fill='none' stroke='#151515'/><text x='200' y='107' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='18'>1</text>
+  <line x1='520' y1='120' x2='520' y2='780' stroke='#999' stroke-dasharray='14 6 2 6'/>
+  <circle cx='520' cy='100' r='18' fill='none' stroke='#151515'/><text x='520' y='107' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='18'>2</text>
+  <line x1='840' y1='120' x2='840' y2='780' stroke='#999' stroke-dasharray='14 6 2 6'/>
+  <circle cx='840' cy='100' r='18' fill='none' stroke='#151515'/><text x='840' y='107' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='18'>3</text>
+  <line x1='1080' y1='120' x2='1080' y2='780' stroke='#999' stroke-dasharray='14 6 2 6'/>
+  <circle cx='1080' cy='100' r='18' fill='none' stroke='#151515'/><text x='1080' y='107' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='18'>4</text>
+  <line x1='150' y1='180' x2='1130' y2='180' stroke='#999' stroke-dasharray='14 6 2 6'/>
+  <circle cx='130' cy='180' r='18' fill='none' stroke='#151515'/><text x='130' y='187' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='18'>A</text>
+  <line x1='150' y1='440' x2='1130' y2='440' stroke='#999' stroke-dasharray='14 6 2 6'/>
+  <circle cx='130' cy='440' r='18' fill='none' stroke='#151515'/><text x='130' y='447' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='18'>B</text>
+  <line x1='150' y1='700' x2='1130' y2='700' stroke='#999' stroke-dasharray='14 6 2 6'/>
+  <circle cx='130' cy='700' r='18' fill='none' stroke='#151515'/><text x='130' y='707' text-anchor='middle' font-family='Segoe UI, Arial, sans-serif' font-size='18'>C</text>
+  <rect x='200' y='180' width='880' height='520' fill='none' stroke='#151515' stroke-width='14'/>
+  <path d='M520 180 V380 M520 480 V700 M840 440 H1080 M200 440 H420 M840 180 V340' stroke='#151515' stroke-width='7' fill='none'/>
+  <path d='M420 440 A100 100 0 0 1 520 340' stroke='#151515' fill='none'/>
+  <rect x='300' y='173' width='90' height='14' fill='#fff' stroke='#151515' stroke-width='1.5'/>
+  <rect x='650' y='173' width='90' height='14' fill='#fff' stroke='#151515' stroke-width='1.5'/>
+  <rect x='950' y='173' width='90' height='14' fill='#fff' stroke='#151515' stroke-width='1.5'/>
+</svg>

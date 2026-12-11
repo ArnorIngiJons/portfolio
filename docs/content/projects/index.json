@@ -1,0 +1,81 @@
+{
+  "generated": "2026-12-11",
+  "projects": [
+    {
+      "slug": "skipholt-37",
+      "title": "Skipholt 37",
+      "year": 2026,
+      "location": "Skipholt 37, Reykjavík",
+      "category": "Endurbætur",
+      "status": "Námsverkefni",
+      "summary": "Breyting á atvinnuhúsnæði frá 1964 í 21 íbúð með verslun og kaffihúsi á jarðhæð. Inndregin, létt fjórða hæð, svalagangur og ný tígulmynstruð álklæðning. Verkið náði frá frumhönnun til útboðsgagna.",
+      "cover": "renders/asynd-ad-framan.jpg",
+      "featured": true,
+      "software": [
+        "Revit"
+      ]
+    },
+    {
+      "slug": "synidaemi-einbylishus",
+      "title": "Sýnidæmi: Einbýlishús",
+      "year": 2025,
+      "location": "Staðsetning",
+      "category": "Íbúðarhúsnæði",
+      "status": "Lokið",
+      "summary": "Sýnidæmi sem sýnir hvernig verkefni birtist. Skiptu því út fyrir raunverulegt verkefni.",
+      "cover": "renders/forsida.svg",
+      "featured": true,
+      "software": [
+        "Revit",
+        "AutoCAD",
+        "Enscape"
+      ]
+    },
+    {
+      "slug": "synidaemi-skrifstofubygging",
+      "title": "Sýnidæmi: Skrifstofubygging",
+      "year": "2023–2024",
+      "location": "Staðsetning",
+      "category": "Atvinnuhúsnæði",
+      "status": "Í byggingu",
+      "summary": "Sýnidæmi um atvinnuhúsnæði með deiliteikningum og greinargerð.",
+      "cover": "renders/forsida.svg",
+      "featured": true,
+      "software": [
+        "Revit",
+        "Navisworks",
+        "Solibri"
+      ]
+    },
+    {
+      "slug": "synidaemi-namsverkefni",
+      "title": "Sýnidæmi: Námsverkefni",
+      "year": 2023,
+      "location": "Staðsetning",
+      "category": "Námsverkefni",
+      "status": "Námsverkefni",
+      "summary": "Sýnidæmi um námsverkefni með afstöðumynd og ljósmyndum af líkani.",
+      "cover": "renders/forsida.svg",
+      "featured": true,
+      "software": [
+        "ArchiCAD",
+        "Twinmotion",
+        "SketchUp"
+      ]
+    },
+    {
+      "slug": "synidaemi-endurbaetur",
+      "title": "Sýnidæmi: Endurbætur á fjölbýlishúsi",
+      "year": 2022,
+      "location": "Staðsetning",
+      "category": "Endurbætur",
+      "status": "Lokið",
+      "summary": "Sýnidæmi um lítið verkefni: aðeins forsíðumynd og ein teikning.",
+      "cover": "renders/forsida.svg",
+      "featured": true,
+      "software": [
+        "AutoCAD"
+      ]
+    }
+  ]
+}

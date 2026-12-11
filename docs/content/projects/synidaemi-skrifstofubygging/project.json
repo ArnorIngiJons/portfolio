@@ -1,0 +1,59 @@
+{
+  "published": true,
+  "featured": true,
+  "order": 2,
+  "title": "Sýnidæmi: Skrifstofubygging",
+  "year": "2023–2024",
+  "location": "Staðsetning",
+  "category": "Atvinnuhúsnæði",
+  "status": "Í byggingu",
+  "area_m2": 1850,
+  "context": "Starf hjá verkfræðistofu",
+  "summary": "Sýnidæmi um atvinnuhúsnæði með deiliteikningum og greinargerð.",
+  "description": "Lýsing á verkefninu. Hægt er að skrifa einn texta, og auð lína milli efnisgreina skiptir þeim upp.\n\nÞetta er önnur efnisgrein.",
+  "role": "Deiliteikningar og samræming",
+  "technical": [
+    {
+      "title": "Forsteyptar einingar",
+      "text": "Lýsing á burðarkerfi og samsetningu."
+    },
+    {
+      "title": "Brunahönnun",
+      "text": "Brunahólfun og flóttaleiðir."
+    }
+  ],
+  "software": [
+    "Revit",
+    "Navisworks",
+    "Solibri"
+  ],
+  "cover": "renders/forsida.svg",
+  "drawings": [
+    {
+      "file": "teikningar/grunnmynd.svg",
+      "type": "Grunnmynd",
+      "scale": "1:200",
+      "caption": "Grunnmynd 2. hæðar"
+    },
+    {
+      "file": "teikningar/deili-utveggur.svg",
+      "type": "Deili",
+      "scale": "1:5",
+      "caption": "Deili útveggjar"
+    }
+  ],
+  "renders": [
+    {
+      "file": "renders/thrivid-01.svg",
+      "caption": "Þrívíddarmynd 1"
+    }
+  ],
+  "photos": [],
+  "documents": [
+    {
+      "file": "skjol/greinargerd.pdf",
+      "title": "Greinargerð",
+      "description": "Hönnunarforsendur og lýsing"
+    }
+  ]
+}
