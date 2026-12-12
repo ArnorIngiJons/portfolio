@@ -33,6 +33,22 @@ function featureRow(p, index) {
     </article>`;
 }
 
+/** Full-screen opening image: the first featured project, with place and title over it. */
+function renderHomeHero(el, p) {
+  if (!el || !p?.cover) return false;
+  el.innerHTML = `
+    <a class="home-hero-link" href="${projectUrl(p.slug)}">
+      <img src="${esc(projectAsset(p.slug, p.cover))}" alt="${esc(p.title)}" fetchpriority="high">
+      <span class="home-hero-caption wrap">
+        ${p.location ? `<span class="home-hero-place">${PIN_ICON}${esc(p.location)}</span>` : ''}
+        <span class="home-hero-title">${esc(p.title)}</span>
+        <span class="home-hero-rule" aria-hidden="true"></span>
+      </span>
+    </a>`;
+  el.hidden = false;
+  return true;
+}
+
 /** Expose the viewport width without the scrollbar to CSS (used by full-bleed rows). */
 function trackPageWidth() {
   const update = () => document.documentElement.style.setProperty('--page-w', `${document.documentElement.clientWidth}px`);
@@ -69,6 +85,12 @@ async function main() {
 
   let featured = projects.filter((p) => p.featured);
   if (!featured.length) featured = projects.slice(0, FEATURED_FALLBACK_COUNT);
+
+  // The first featured project opens the page full screen; it is not repeated
+  // in the list below unless it is the only one.
+  const heroShown = renderHomeHero(document.querySelector('[data-home-hero]'), featured[0]);
+  if (heroShown && featured.length > 1) featured = featured.slice(1);
+
   const featuredEl = document.querySelector('[data-featured]');
   featuredEl.innerHTML = featured.length
     ? featured.map(featureRow).join('')
