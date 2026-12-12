@@ -44,7 +44,10 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html { -webkit-tap-highlight-color: transparent; /* no grey flash on tap */
-  -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 1rem); }
+  -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 1rem);
+  /* Always reserve the scrollbar's space, so the right-aligned nav does not
+     jump sideways when a page grows tall enough to scroll as content loads. */
+  scrollbar-gutter: stable; }
 
 body {
   margin: 0;
