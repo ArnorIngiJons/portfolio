@@ -135,13 +135,19 @@ code { font-size: 0.9em; background: var(--bg-soft); padding: 0.1em 0.35em; bord
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); }
 
 .brand { display: flex; align-items: center; }
-/* Classic high-contrast serif monogram in warm grey (white over the hero) */
+/* Classic high-contrast serif monogram, black (white over the hero).
+   Each letter (span from lib.js) is stretched a little more than the one
+   before, from the top: the cap line stays level while the letters step
+   further down. */
 .logo {
+  display: inline-flex; align-items: flex-start;
   font-family: "Times New Roman", Times, "Liberation Serif", Georgia, serif;
   font-size: 2rem; font-weight: 400; letter-spacing: 0.02em; line-height: 1;
-  color: var(--logo, #7d7d7a);
+  color: var(--text);
   transition: color var(--header-fade) ease;
 }
+/* origin at the cap line (≈0.175em below the box top for Times at line-height 1) */
+.logo span { display: inline-block; transform-origin: 50% 0.175em; transform: scaleY(calc(1 + var(--n, 0) * 0.14)); }
 .site-header:not(.is-solid):not(.nav-open) .logo { color: #fff; }
 
 /* Over a full-screen hero (home page) the header is fixed, transparent and

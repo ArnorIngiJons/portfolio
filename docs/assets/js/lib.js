@@ -111,7 +111,7 @@ export function renderChrome(site, activeKey, pageTitle) {
     header.innerHTML = `
       <div class="header-inner wrap">
         <a class="brand" href="index.html" aria-label="${esc(site.name)}, forsíða">
-          <span class="logo" aria-hidden="true">${esc(site.logo || initials(site.name))}</span>
+          <span class="logo" aria-hidden="true">${[...(site.logo || initials(site.name))].map((c, i) => `<span style="--n:${i}">${esc(c)}</span>`).join('')}</span>
         </a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
           <span class="sr-only">Valmynd</span>
