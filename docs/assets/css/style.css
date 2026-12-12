@@ -128,7 +128,7 @@ code { font-size: 0.9em; background: var(--bg-soft); padding: 0.1em 0.35em; bord
   -webkit-backdrop-filter: saturate(1.2) blur(10px);
   backdrop-filter: saturate(1.2) blur(10px);
   border-bottom: 1px solid transparent;
-  transition: border-color 0.25s, background-color 0.35s, color 0.6s ease;
+  transition: border-color 0.25s, background-color 0.35s, color var(--header-fade) ease;
 }
 .site-header.scrolled { border-bottom-color: var(--line); }
 
@@ -140,6 +140,10 @@ code { font-size: 0.9em; background: var(--bg-soft); padding: 0.1em 0.35em; bord
 /* Over a full-screen hero (home page) the header is fixed, transparent and
    white; lib.js adds .is-solid once the hero has scrolled out of view. */
 body:has(.home-hero:not([hidden])) .site-header { position: fixed; left: 0; right: 0; }
+/* Logo/menu colour changes only fade on the home page (white ⇄ black over
+   the hero); everywhere else the header colour never animates. */
+:root { --header-fade: 0s; }
+body:has(.home-hero:not([hidden])) { --header-fade: 0.2s; }
 .site-header:not(.is-solid):not(.nav-open) {
   background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none;
   border-bottom-color: transparent; color: #fff;
@@ -170,13 +174,13 @@ body:has(.home-hero:not([hidden])) .site-header { position: fixed; left: 0; righ
   /* Logo and toggle sit above the menu panel, which covers the whole screen
      (header area included) so everything fades in as one surface. */
   .brand, .nav-toggle { position: relative; z-index: 2; }
-  .brand { transition: color 0.6s ease; }
+  .brand { transition: color var(--header-fade) ease; }
 
   .nav-toggle {
     display: flex; align-items: center; justify-content: center;
     width: 2.75rem; height: 2.75rem; margin-right: -0.6rem;
     background: none; border: 0; cursor: pointer; color: var(--text);
-    transition: color 0.6s ease;
+    transition: color var(--header-fade) ease;
   }
   /* Burger → X in two steps: the outer lines slide to the middle while the
      middle line shrinks away from both ends, then they rotate into an X.
