@@ -33,19 +33,109 @@ function featureRow(p, index) {
     </article>`;
 }
 
-/** Full-screen opening image: the first featured project, with place and title over it. */
-function renderHomeHero(el, p) {
-  if (!el || !p?.cover) return false;
+const HERO_MAX_SLIDES = 8;
+
+/** Slides for the home slideshow; entries naming an unknown project are skipped. */
+function heroSlides(site, projects, featured) {
+  const bySlug = new Map(projects.map((p) => [p.slug, p]));
+  const listed = (Array.isArray(site.hero) ? site.hero : [])
+    .map((h) => ({ project: bySlug.get(h?.project), image: h?.image }))
+    .filter((h) => h.project && h.image)
+    .map((h) => ({ ...h.project, image: h.image }));
+  if (listed.length) return listed;
+  return featured.filter((p) => p.cover).map((p) => ({ ...p, image: p.cover }));
+}
+
+/**
+ * Full-screen opening slideshow of the featured projects.
+ * Each slide shows the project's place and title; the line tabs at the bottom
+ * switch slides and fill up while a slide is showing. The fill animation's end
+ * advances to the next slide, so hovering/focusing (which pauses the
+ * animation) also pauses the slideshow. No autoplay with reduced motion.
+ */
+function renderHomeHero(el, slides) {
+  slides = slides.slice(0, HERO_MAX_SLIDES);
+  if (!el || !slides.length) return false;
+
+  const autoplay = slides.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   el.innerHTML = `
-    <a class="home-hero-link" href="${projectUrl(p.slug)}">
-      <img src="${esc(projectAsset(p.slug, p.cover))}" alt="${esc(p.title)}" fetchpriority="high">
-      <span class="home-hero-caption wrap">
-        ${p.location ? `<span class="home-hero-place">${PIN_ICON}${esc(p.location)}</span>` : ''}
-        <span class="home-hero-title">${esc(p.title)}</span>
-        <span class="home-hero-rule" aria-hidden="true"></span>
-      </span>
-    </a>`;
+    <div class="hero-slides">
+      ${slides.map((p, i) => `
+        <a class="hero-slide" href="${projectUrl(p.slug)}" id="hero-slide-${i}" role="tabpanel" aria-label="${esc(p.title)}">
+          <img src="${esc(projectAsset(p.slug, p.image))}" alt="${esc(p.title)}" ${i === 0 ? 'fetchpriority="high"' : 'decoding="async"'}>
+          <span class="home-hero-caption wrap">
+            ${p.location ? `<span class="home-hero-place">${PIN_ICON}${esc(p.location)}</span>` : ''}
+            <span class="home-hero-title">${esc(p.title)}</span>
+          </span>
+        </a>`).join('')}
+    </div>
+    ${slides.length > 1 ? `
+      <div class="hero-tabs wrap" role="tablist" aria-label="Velja mynd">
+        ${slides.map((p, i) => `
+          <button class="hero-tab" type="button" role="tab" aria-controls="hero-slide-${i}" aria-label="${esc(p.title)}">
+            <span class="hero-tab-fill"></span>
+          </button>`).join('')}
+      </div>` : ''}`;
+  el.classList.toggle('is-autoplay', autoplay);
   el.hidden = false;
+
+  const slideEls = [...el.querySelectorAll('.hero-slide')];
+  const tabEls = [...el.querySelectorAll('.hero-tab')];
+  let index = 0;
+
+  const go = (i) => {
+    index = (i + slideEls.length) % slideEls.length;
+    slideEls.forEach((s, n) => {
+      const active = n === index;
+      s.classList.toggle('is-active', active);
+      s.setAttribute('aria-hidden', String(!active));
+      s.tabIndex = active ? 0 : -1;
+    });
+    tabEls.forEach((t, n) => {
+      const active = n === index;
+      t.setAttribute('aria-selected', String(active));
+      t.tabIndex = active ? 0 : -1;
+      t.classList.remove('is-active');
+      if (active) {
+        void t.offsetWidth; // restart the fill animation
+        t.classList.add('is-active');
+      }
+    });
+  };
+
+  tabEls.forEach((t, n) => {
+    t.addEventListener('click', () => go(n));
+    t.querySelector('.hero-tab-fill').addEventListener('animationend', () => go(index + 1));
+  });
+  el.querySelector('.hero-tabs')?.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    go(index + (e.key === 'ArrowRight' ? 1 : -1));
+    tabEls[index].focus();
+  });
+
+  // Pause while the pointer is on the tabs or keyboard focus is in the slideshow
+  // (not on hover over the whole image, which fills the screen).
+  const pause = (on) => el.classList.toggle('is-paused', on);
+  const tabsEl = el.querySelector('.hero-tabs');
+  tabsEl?.addEventListener('mouseenter', () => pause(true));
+  tabsEl?.addEventListener('mouseleave', () => pause(false));
+  el.addEventListener('focusin', (e) => pause(e.target.matches(':focus-visible')));
+  el.addEventListener('focusout', () => pause(false));
+
+  // Swipe on touch screens; a swipe must not also follow the slide's link.
+  let startX = null;
+  let swiped = false;
+  el.addEventListener('pointerdown', (e) => { startX = e.clientX; swiped = false; });
+  el.addEventListener('pointerup', (e) => {
+    if (startX == null || slideEls.length < 2) return;
+    const dx = e.clientX - startX;
+    startX = null;
+    if (Math.abs(dx) > 50) { swiped = true; go(index + (dx < 0 ? 1 : -1)); }
+  });
+  el.addEventListener('click', (e) => { if (swiped) { e.preventDefault(); swiped = false; } }, true);
+
+  go(0);
   return true;
 }
 
@@ -86,10 +176,11 @@ async function main() {
   let featured = projects.filter((p) => p.featured);
   if (!featured.length) featured = projects.slice(0, FEATURED_FALLBACK_COUNT);
 
-  // The first featured project opens the page full screen; it is not repeated
-  // in the list below unless it is the only one.
-  const heroShown = renderHomeHero(document.querySelector('[data-home-hero]'), featured[0]);
-  if (heroShown && featured.length > 1) featured = featured.slice(1);
+  // Full-screen slideshow: the slides listed under "hero" in site.json
+  // ({ project, image }), or else the covers of the featured projects.
+  if (renderHomeHero(document.querySelector('[data-home-hero]'), heroSlides(site, projects, featured))) {
+    window.dispatchEvent(new Event('scroll')); // let the header switch to its overlay look
+  }
 
   const featuredEl = document.querySelector('[data-featured]');
   featuredEl.innerHTML = featured.length

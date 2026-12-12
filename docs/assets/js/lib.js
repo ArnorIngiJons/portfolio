@@ -97,6 +97,11 @@ export function linkItems(site) {
     .join('');
 }
 
+/** Initials used as the logo when site.json has no "logo", e.g. "Arnór Ingi Jónsson" → "AIJ". */
+export function initials(name) {
+  return String(name ?? '').split(/\s+/).filter(Boolean).map((w) => w[0].toUpperCase()).join('');
+}
+
 /** Render the shared header and footer and set the document title. */
 export function renderChrome(site, activeKey, pageTitle) {
   document.title = pageTitle ? `${pageTitle} — ${site.name}` : `${site.name} — ${site.role}`;
@@ -105,9 +110,8 @@ export function renderChrome(site, activeKey, pageTitle) {
   if (header) {
     header.innerHTML = `
       <div class="header-inner wrap">
-        <a class="brand" href="index.html">
-          <span class="brand-name">${esc(site.name)}</span>
-          <span class="brand-role">${esc(site.role)}</span>
+        <a class="brand" href="index.html" aria-label="${esc(site.name)}, forsíða">
+          <span class="logo" aria-hidden="true">${esc(site.logo || initials(site.name))}</span>
         </a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
           <span class="sr-only">Valmynd</span><span class="nav-toggle-bars"></span>
@@ -127,7 +131,14 @@ export function renderChrome(site, activeKey, pageTitle) {
     header.querySelectorAll('.site-nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
     window.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
 
-    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+    // On pages with a full-screen hero the header sits transparent and white
+    // over the image, and turns solid once the hero has scrolled away.
+    const onScroll = () => {
+      header.classList.toggle('scrolled', window.scrollY > 8);
+      const hero = document.querySelector('[data-home-hero]:not([hidden])');
+      const overHero = hero && window.scrollY < hero.offsetHeight - header.offsetHeight;
+      header.classList.toggle('is-solid', !overHero);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
   }

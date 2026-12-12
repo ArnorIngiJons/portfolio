@@ -1,5 +1,13 @@
 {
   "name": "Arnór Ingi Jónsson",
+  "logo": "AIJ",
+  "hero": [
+    { "project": "skipholt-37", "image": "renders/asynd-ad-framan.jpg" },
+    { "project": "skipholt-37", "image": "renders/perspektiv-fuglasyn.jpg" },
+    { "project": "skipholt-37", "image": "renders/perspektiv-bakgardur.jpg" },
+    { "project": "skipholt-37", "image": "renders/perspektiv-bolholt.jpg" },
+    { "project": "skipholt-37", "image": "renders/penthouse.jpg" }
+  ],
   "role": "Byggingafræðingur",
   "location": "Reykjavík",
   "tagline": "Byggingafræði þar sem hönnun, tækni og framkvæmd mætast.",

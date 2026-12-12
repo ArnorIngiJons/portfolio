@@ -127,15 +127,27 @@ code { font-size: 0.9em; background: var(--bg-soft); padding: 0.1em 0.35em; bord
   -webkit-backdrop-filter: saturate(1.2) blur(10px);
   backdrop-filter: saturate(1.2) blur(10px);
   border-bottom: 1px solid transparent;
-  transition: border-color 0.25s;
+  transition: border-color 0.25s, background-color 0.35s, color 0.35s;
 }
 .site-header.scrolled { border-bottom-color: var(--line); }
 
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); }
 
-.brand { display: flex; flex-direction: column; line-height: 1.25; }
-.brand-name { font-weight: 600; letter-spacing: -0.01em; }
-.brand-role { font-size: var(--fs-sm); color: var(--muted); }
+.brand { display: flex; align-items: center; }
+.logo { font-size: 1.5rem; font-weight: 700; letter-spacing: 0.06em; line-height: 1; }
+
+/* Over a full-screen hero (home page) the header is fixed, transparent and
+   white; lib.js adds .is-solid once the hero has scrolled out of view. */
+body:has(.home-hero:not([hidden])) .site-header { position: fixed; left: 0; right: 0; }
+.site-header:not(.is-solid):not(.nav-open) {
+  background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none;
+  border-bottom-color: transparent; color: #fff;
+}
+.site-header:not(.is-solid):not(.nav-open) .site-nav a { color: rgba(255, 255, 255, 0.85); }
+.site-header:not(.is-solid):not(.nav-open) .site-nav a:hover,
+.site-header:not(.is-solid):not(.nav-open) .site-nav a[aria-current="page"] { color: #fff; border-bottom-color: #fff; }
+.site-header:not(.is-solid):not(.nav-open) .nav-toggle { color: #fff; }
+.site-header:not(.is-solid):not(.nav-open) :focus-visible { outline-color: #fff; }
 
 .site-nav { display: flex; gap: 2.25rem; }
 .site-nav a {
@@ -203,22 +215,58 @@ code { font-size: 0.9em; background: var(--bg-soft); padding: 0.1em 0.35em; bord
 
 /* ---------- Home ---------- */
 
-/* Full-screen opening image (first featured project) */
-.home-hero { position: relative; height: calc(100svh - var(--header-h)); min-height: 26rem; background: var(--text); }
-.home-hero-link { display: block; height: 100%; color: #fff; }
-.home-hero img { width: 100%; height: 100%; object-fit: cover; }
-.home-hero::after { /* soft shade so the caption stays legible on any image */
+/* Full-screen opening slideshow of featured projects (home.js) */
+.home-hero {
+  --slide-time: 6s;
+  position: relative; height: 100svh; min-height: 30rem; overflow: hidden;
+  background: var(--text); color: #fff;
+}
+.home-hero::before { /* top shade keeps the white header legible */
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 9rem; z-index: 2; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0));
+}
+.hero-slides { position: absolute; inset: 0; }
+.hero-slide {
+  position: absolute; inset: 0; color: #fff;
+  opacity: 0; pointer-events: none; transition: opacity 1.2s var(--ease);
+}
+.hero-slide.is-active { opacity: 1; pointer-events: auto; z-index: 1; }
+.hero-slide img {
+  width: 100%; height: 100%; object-fit: cover;
+  transform: scale(1.04); transition: transform 7s linear;
+}
+.hero-slide.is-active img { transform: scale(1); }
+.hero-slide::after { /* bottom shade so the caption stays legible on any image */
   content: ""; position: absolute; inset: 45% 0 0 0; pointer-events: none;
   background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.45));
 }
 .home-hero-caption {
-  position: absolute; left: 0; right: 0; bottom: clamp(1.75rem, 5vw, 3.5rem); z-index: 1;
+  position: absolute; left: 0; right: 0; bottom: clamp(4.25rem, 8vw, 6.25rem); z-index: 1;
   display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem;
 }
 .home-hero-place { display: flex; align-items: center; gap: 0.45em; font-family: var(--font-mono); font-size: var(--fs-sm); opacity: 0.9; }
 .home-hero-title { font-size: clamp(1.25rem, 2.6vw, 2.25rem); letter-spacing: 0.04em; text-transform: uppercase; }
-.home-hero-rule { width: 3.5rem; height: 1px; margin-top: 0.75rem; background: currentColor; transition: width 0.5s var(--ease); }
-.home-hero-link:hover .home-hero-rule { width: 6rem; }
+
+/* Line tabs: one per slide; the active one fills while its slide shows */
+.hero-tabs {
+  position: absolute; left: 0; right: 0; bottom: clamp(1.5rem, 4vw, 2.75rem); z-index: 3;
+  display: flex; gap: 0.6rem;
+}
+.hero-tab {
+  position: relative; width: clamp(2.5rem, 5vw, 4rem); height: 1.5rem;
+  padding: 0; border: 0; background: none; cursor: pointer;
+}
+.hero-tab::before, .hero-tab-fill {
+  content: ""; position: absolute; left: 0; top: 50%; height: 2px; margin-top: -1px;
+}
+.hero-tab::before { right: 0; background: rgba(255, 255, 255, 0.35); transition: background 0.2s; }
+.hero-tab:hover::before { background: rgba(255, 255, 255, 0.7); }
+.hero-tab:focus-visible { outline-color: #fff; }
+.hero-tab-fill { width: 0; background: #fff; }
+.hero-tab.is-active .hero-tab-fill { width: 100%; }
+.home-hero.is-autoplay .hero-tab.is-active .hero-tab-fill { width: 0; animation: hero-fill var(--slide-time) linear forwards; }
+.home-hero.is-paused .hero-tab.is-active .hero-tab-fill { animation-play-state: paused; }
+@keyframes hero-fill { to { width: 100%; } }
 .hero { padding-block: clamp(3rem, 10vw, 9rem) clamp(2rem, 6vw, 5rem); }
 .hero h1 { font-size: var(--fs-hero); font-weight: 400; letter-spacing: -0.03em; max-width: 18ch; margin-top: 1rem; }
 .hero .lede { margin-top: 1.75rem; }
