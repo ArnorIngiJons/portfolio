@@ -225,6 +225,10 @@ body:has(.home-hero:not([hidden])) .site-header { position: fixed; left: 0; righ
   content: ""; position: absolute; inset: 0 0 auto 0; height: 9rem; z-index: 2; pointer-events: none;
   background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0));
 }
+@media (max-width: 759px) {
+  /* phones: a 4:5 portrait frame instead of the full screen height */
+  .home-hero { height: auto; min-height: 0; aspect-ratio: 4 / 5; }
+}
 .hero-slides { position: absolute; inset: 0; }
 .hero-slide {
   position: absolute; inset: 0; color: #fff;
