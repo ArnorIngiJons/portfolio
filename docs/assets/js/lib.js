@@ -127,6 +127,14 @@ export function renderChrome(site, activeKey, pageTitle) {
       header.classList.toggle('nav-open', open);
       toggle.setAttribute('aria-expanded', String(open));
       document.body.classList.toggle('no-scroll', open);
+      // Browser chrome colour (status-bar area on phones) follows the open menu.
+      let meta = document.querySelector('meta[name="theme-color"]');
+      if (open) {
+        if (!meta) { meta = document.createElement('meta'); meta.name = 'theme-color'; document.head.append(meta); }
+        meta.content = '#ffffff';
+      } else {
+        meta?.remove();
+      }
     };
     toggle.addEventListener('click', () => setOpen(!header.classList.contains('nav-open')));
     header.querySelectorAll('.site-nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));

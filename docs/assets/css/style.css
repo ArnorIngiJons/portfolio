@@ -211,10 +211,14 @@ body:has(.home-hero:not([hidden])) { --header-fade: 0.2s; }
   .nav-open .nav-toggle-bars span:nth-child(2) { transform: scaleX(0); opacity: 0; transition: transform 0.3s var(--ease), opacity 0.3s ease; }
   .nav-open .nav-toggle-bars span:nth-child(3) { top: 6px; transform: rotate(-45deg); }
 
+  /* The panel starts below the header; the header's own background fades to
+     white with exactly the same timing, so the whole screen turns white as
+     one surface. iOS Safari tints the status-bar area (around the camera)
+     from the header's background, so it follows along too. */
   .site-nav {
-    position: fixed; inset: 0; z-index: 1;
+    position: fixed; inset: var(--header-h) 0 0 0; z-index: 1;
     flex-direction: column; gap: 0;
-    padding: calc(var(--header-h) + 1rem) var(--gutter) 2rem;
+    padding: 1rem var(--gutter) 2rem;
     background: var(--bg);
     opacity: 0; visibility: hidden;
     transition: opacity 0.35s ease, visibility 0s linear 0.35s;
@@ -235,9 +239,12 @@ body:has(.home-hero:not([hidden])) { --header-fade: 0.2s; }
   }
   .site-nav a[aria-current="page"] { border-bottom-color: var(--line); color: var(--muted); }
 
-  /* Over the hero the header stays transparent while the menu opens; the
-     panel provides the white, and logo/toggle fade from white to black. */
-  .site-header:not(.is-solid).nav-open { background: transparent; border-bottom-color: transparent; }
+  /* Over the hero: header background fades with the panel (0.5s in, 0.35s out) */
+  .site-header:not(.is-solid) { transition: background-color 0.35s ease, color var(--header-fade) ease; }
+  .site-header:not(.is-solid).nav-open {
+    background: var(--bg); border-bottom-color: transparent;
+    transition: background-color 0.5s ease, color var(--header-fade) ease;
+  }
 }
 
 @media (max-width: 759px) and (prefers-reduced-motion: reduce) {
