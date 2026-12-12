@@ -13,6 +13,7 @@
   --line: #e2e2de;
 
   --font: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
 
   --gutter: clamp(1.25rem, 4vw, 3.5rem);   /* page side padding */
   --gap: clamp(1rem, 2.2vw, 2rem);          /* grid gap */
@@ -59,6 +60,7 @@ body {
 }
 
 body.no-scroll { overflow: hidden; }
+body { overflow-x: clip; } /* full-bleed rows use 100vw, which includes the scrollbar */
 
 main { flex: 1; }
 
@@ -229,11 +231,13 @@ code { font-size: 0.9em; background: var(--bg-soft); padding: 0.1em 0.35em; bord
 .card-title { font-size: 1.0625rem; font-weight: 500; margin-top: 0.9rem; }
 .card-meta { font-size: var(--fs-sm); color: var(--muted); margin: 0.2rem 0 0; }
 
-/* Featured projects on the home page: one per row, image alternating
-   left (odd rows) and right (even rows), short text beside it. */
-.feature-list { display: grid; gap: clamp(4rem, 10vw, 9rem); }
-
-.feature { display: grid; gap: 1.5rem; }
+/* Featured projects on the home page, one per row.
+   Mobile (in the spirit of Henning Larsen's phone layout): image bleeding off
+   the right screen edge, small place label with a pin, then the title.
+   Desktop: the row spans the full screen width; the image takes 4/6 of it,
+   flush to the screen edge, alternating left (odd) and right (even), with
+   the text in the remaining 2/6. */
+.feature-list { display: grid; gap: clamp(3.5rem, 10vw, 9rem); }
 
 .feature-media {
   display: block; position: relative; overflow: hidden;
@@ -242,20 +246,41 @@ code { font-size: 0.9em; background: var(--bg-soft); padding: 0.1em 0.35em; bord
 .feature-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
 .feature:hover .feature-media img { transform: scale(1.03); }
 
+.feature-place {
+  display: flex; align-items: center; gap: 0.4em;
+  margin: 0; font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--muted);
+}
+.pin { width: 0.75em; height: 0.75em; flex: none; }
 .feature-number { color: var(--text); margin-right: 0.9em; }
 .feature-title { font-size: var(--fs-xl); font-weight: 400; letter-spacing: -0.02em; margin-top: 0.9rem; }
 .feature-title a { transition: opacity 0.2s; }
 .feature-title a:hover { opacity: 0.6; }
 .feature-location { color: var(--muted); margin: 0.4rem 0 0; }
 .feature-summary { margin: 1.25rem 0 1.5rem; max-width: 42ch; }
-.feature-text .text-link { font-size: 0.9375rem; }
+.feature-link { font-size: 0.9375rem; }
+
+/* Fade-in on scroll (class added by home.js) */
+.reveal { opacity: 0; transform: translateY(1.5rem); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+@media (max-width: 759px) {
+  .feature-media { margin-right: calc(-1 * var(--gutter)); }
+  .feature-text { padding-top: 0.9rem; }
+  .feature-title { font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; margin-top: 0.3rem; }
+  .feature-meta, .feature-location, .feature-summary, .feature-link { display: none; }
+}
 
 @media (min-width: 760px) {
-  .feature { grid-template-columns: repeat(12, 1fr); gap: var(--gap); align-items: center; }
-  .feature-media { grid-column: 1 / span 7; grid-row: 1; }
-  .feature-text { grid-column: 9 / -1; grid-row: 1; }
-  .feature:nth-child(even) .feature-media { grid-column: 6 / -1; }
-  .feature:nth-child(even) .feature-text { grid-column: 1 / span 4; }
+  /* break out of .wrap to the full page width; --page-w (set by home.js) is
+     the viewport width without the scrollbar, 100vw is the fallback */
+  .feature-list { width: var(--page-w, 100vw); margin-inline: calc(50% - var(--page-w, 100vw) / 2); }
+  .feature { display: grid; grid-template-columns: 4fr 2fr; align-items: center; }
+  .feature-media { grid-column: 1; grid-row: 1; }
+  .feature-text { grid-column: 2; grid-row: 1; padding-inline: clamp(2rem, 4.5vw, 5rem); }
+  .feature:nth-child(even) { grid-template-columns: 2fr 4fr; }
+  .feature:nth-child(even) .feature-media { grid-column: 2; }
+  .feature:nth-child(even) .feature-text { grid-column: 1; }
+  .feature-place { display: none; }
 }
 
 /* Uniform grid on the projects page */

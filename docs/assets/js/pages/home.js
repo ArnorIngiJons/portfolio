@@ -5,9 +5,13 @@ import {
 
 const FEATURED_FALLBACK_COUNT = 4;
 
+const PIN_ICON = '<svg class="pin" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="none" stroke="currentColor"/><circle cx="6" cy="6" r="1.6" fill="currentColor"/></svg>';
+
 /**
- * One featured project per row: image and a short text side by side.
- * The image alternates sides (odd rows left, even rows right) via CSS.
+ * One featured project per row.
+ * Desktop: image 4/6 of the screen width, alternating left/right, text beside it.
+ * Mobile: image bleeding off the right edge with a small place label and title
+ * below (CSS decides which text parts show at each size).
  */
 function featureRow(p, index) {
   const url = projectUrl(p.slug);
@@ -16,16 +20,42 @@ function featureRow(p, index) {
     ? `<img src="${esc(projectAsset(p.slug, p.cover))}" alt="${esc(p.title)}" loading="${index === 0 ? 'eager' : 'lazy'}">`
     : '';
   return `
-    <article class="feature">
+    <article class="feature reveal">
       <a class="feature-media" href="${url}" tabindex="-1" aria-hidden="true">${media}</a>
       <div class="feature-text">
-        <p class="label"><span class="feature-number">${number}</span>${metaLine([p.category, p.year])}</p>
+        ${p.location ? `<p class="feature-place">${PIN_ICON}${esc(p.location)}</p>` : ''}
+        <p class="label feature-meta"><span class="feature-number">${number}</span>${metaLine([p.category, p.year])}</p>
         <h3 class="feature-title"><a href="${url}">${esc(p.title)}</a></h3>
         ${p.location ? `<p class="feature-location">${esc(p.location)}</p>` : ''}
         ${p.summary ? `<p class="feature-summary">${esc(p.summary)}</p>` : ''}
-        <a class="text-link" href="${url}">Skoða verkefni →</a>
+        <a class="text-link feature-link" href="${url}">Skoða verkefni →</a>
       </div>
     </article>`;
+}
+
+/** Expose the viewport width without the scrollbar to CSS (used by full-bleed rows). */
+function trackPageWidth() {
+  const update = () => document.documentElement.style.setProperty('--page-w', `${document.documentElement.clientWidth}px`);
+  update();
+  window.addEventListener('resize', update, { passive: true });
+}
+
+/** Fade rows in as they scroll into view (skipped when reduced motion is preferred). */
+function revealOnScroll(root) {
+  const items = root.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    items.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  items.forEach((el) => observer.observe(el));
 }
 
 async function main() {
@@ -39,9 +69,12 @@ async function main() {
 
   let featured = projects.filter((p) => p.featured);
   if (!featured.length) featured = projects.slice(0, FEATURED_FALLBACK_COUNT);
-  document.querySelector('[data-featured]').innerHTML = featured.length
+  const featuredEl = document.querySelector('[data-featured]');
+  featuredEl.innerHTML = featured.length
     ? featured.map(featureRow).join('')
     : '<p class="empty">Engin verkefni hafa verið skráð enn.</p>';
+  trackPageWidth();
+  revealOnScroll(featuredEl);
 
   const about = document.querySelector('[data-about]');
   if (site.about) {
