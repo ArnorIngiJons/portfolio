@@ -12,7 +12,9 @@ export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 /* ---------- Data loading ---------- */
 
 export async function loadJSON(path) {
-  const response = await fetch(path, { cache: 'no-cache' });
+  // Default HTTP caching: repeat visits render from the browser cache at once
+  // (GitHub Pages caches for 10 minutes, so content edits show up within that).
+  const response = await fetch(path);
   if (!response.ok) throw new Error(`Gat ekki sótt ${path} (${response.status})`);
   return response.json();
 }
@@ -108,7 +110,10 @@ export function renderChrome(site, activeKey, pageTitle) {
 
   const header = document.querySelector('[data-site-header]');
   if (header) {
-    header.innerHTML = `
+    // The pages ship this header as static HTML so it is painted at once and
+    // stays put between pages; it is only built here if a page lacks it.
+    // Keep the markup in the .html files in step with this template.
+    if (!header.querySelector('.header-inner')) header.innerHTML = `
       <div class="header-inner wrap">
         <a class="brand" href="index.html" aria-label="${esc(site.name)}, forsíða">
           <span class="logo" aria-hidden="true">${[...(site.logo || initials(site.name))].map((c, i) => `<span style="--n:${i}">${esc(c)}</span>`).join('')}</span>
@@ -171,17 +176,6 @@ export function renderChrome(site, activeKey, pageTitle) {
         </div>
       </div>`;
   }
-
-  markReady();
-}
-
-/**
- * Fade the page content in (see "Page changes" in style.css). Nothing paints
- * before the current task ends, so whatever the page renders in the same task
- * fades in together with the header.
- */
-export function markReady() {
-  document.documentElement.classList.add('is-ready');
 }
 
 /* ---------- Cards ---------- */
@@ -221,7 +215,6 @@ export function showError(target, error) {
     : esc(error?.message ?? error);
   (target ?? document.querySelector('main')).innerHTML =
     `<div class="wrap"><div class="notice"><p><strong>Ekki tókst að hlaða efni.</strong></p><p>${detail}</p></div></div>`;
-  markReady();
 }
 
 /* ---------- Lightbox ---------- */

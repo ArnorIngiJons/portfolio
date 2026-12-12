@@ -65,21 +65,6 @@ body { overflow-x: clip; } /* full-bleed rows use 100vw, which includes the scro
 
 main { flex: 1; }
 
-/* ---------- Page changes ----------
-   Pages render from JSON after load, so: cross-fade between pages where the
-   browser supports it, keep the header's height reserved while it is empty,
-   and fade the content in once lib.js marks the page ready (html.is-ready).
-   The fallback animation shows the content anyway if a script never runs. */
-@view-transition { navigation: auto; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.25s; }
-
-.site-header { min-height: calc(var(--header-h) + 1px); } /* + bottom border */
-.header-inner, main, .site-footer { transition: opacity 0.3s ease; }
-html:not(.is-ready) :is(.header-inner, main, .site-footer) {
-  opacity: 0;
-  animation: show-anyway 0s 4s forwards;
-}
-@keyframes show-anyway { to { opacity: 1; } }
 
 img { display: block; max-width: 100%; height: auto; }
 
