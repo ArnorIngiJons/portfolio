@@ -171,6 +171,17 @@ export function renderChrome(site, activeKey, pageTitle) {
         </div>
       </div>`;
   }
+
+  markReady();
+}
+
+/**
+ * Fade the page content in (see "Page changes" in style.css). Nothing paints
+ * before the current task ends, so whatever the page renders in the same task
+ * fades in together with the header.
+ */
+export function markReady() {
+  document.documentElement.classList.add('is-ready');
 }
 
 /* ---------- Cards ---------- */
@@ -199,6 +210,7 @@ export function showError(target, error) {
     : esc(error?.message ?? error);
   (target ?? document.querySelector('main')).innerHTML =
     `<div class="wrap"><div class="notice"><p><strong>Ekki tókst að hlaða efni.</strong></p><p>${detail}</p></div></div>`;
+  markReady();
 }
 
 /* ---------- Lightbox ---------- */
