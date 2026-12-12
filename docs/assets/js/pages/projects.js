@@ -55,7 +55,9 @@ async function main() {
 
     const url = new URL(location.href);
     FILTERS.forEach((f) => (state[f.key] ? url.searchParams.set(f.param, state[f.key]) : url.searchParams.delete(f.param)));
-    history.replaceState(null, '', url);
+    // Only touch history when the URL really changes: Safari aborts the
+    // cross-page view transition if it is replaced while the page loads.
+    if (url.href !== location.href) history.replaceState(null, '', url);
   };
 
   filtersEl.addEventListener('click', (e) => {
