@@ -200,6 +200,17 @@ export function projectCard(p) {
     </article>`;
 }
 
+/** Hide images inside `root` until they have loaded, so they fade in (see .is-loading in style.css). */
+export function fadeInImages(root) {
+  root.querySelectorAll('img').forEach((img) => {
+    if (img.complete) return;
+    img.classList.add('is-loading');
+    const done = () => img.classList.remove('is-loading');
+    img.addEventListener('load', done, { once: true });
+    img.addEventListener('error', done, { once: true });
+  });
+}
+
 /* ---------- Errors ---------- */
 
 export function showError(target, error) {

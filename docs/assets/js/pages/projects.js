@@ -3,7 +3,7 @@
  * and software. Filter state is mirrored in the URL (?tegund=…&hugbunadur=…)
  * so a filtered view can be linked to.
  */
-import { loadSite, loadProjectIndex, renderChrome, projectCard, asList, esc, showError } from '../lib.js';
+import { loadSite, loadProjectIndex, renderChrome, projectCard, fadeInImages, asList, esc, showError } from '../lib.js';
 
 const FILTERS = [
   { key: 'category', param: 'tegund', label: 'Tegund', values: (p) => asList(p.category) },
@@ -50,6 +50,7 @@ async function main() {
     gridEl.innerHTML = visible.length
       ? visible.map(projectCard).join('')
       : '<p class="empty">Ekkert verkefni passar við valið.</p>';
+    fadeInImages(gridEl);
     countEl.textContent = `${visible.length} verkefni`;
 
     const url = new URL(location.href);
