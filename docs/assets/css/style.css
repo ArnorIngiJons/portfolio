@@ -164,9 +164,12 @@ body:has(.home-hero:not([hidden])) .site-header::before {
   background: rgba(255, 255, 255, 0.94);
   -webkit-backdrop-filter: saturate(1.2) blur(10px);
   backdrop-filter: saturate(1.2) blur(10px);
-  transition: opacity 0.35s ease;
+  animation: header-solid-in 0.35s ease;
 }
-body:has(.home-hero:not([hidden])) .site-header:not(.is-solid)::before { opacity: 0; }
+/* Over the hero the layer must not exist at all: Safari reads its background
+   colour even at opacity 0, and adding/removing it makes Safari re-check. */
+body:has(.home-hero:not([hidden])) .site-header:not(.is-solid)::before { content: none; }
+@keyframes header-solid-in { from { opacity: 0; } }
 /* Logo/menu colour changes only fade on the home page (white ⇄ black over
    the hero); everywhere else the header colour never animates. */
 :root { --header-fade: 0s; }
