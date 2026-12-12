@@ -135,7 +135,14 @@ code { font-size: 0.9em; background: var(--bg-soft); padding: 0.1em 0.35em; bord
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); }
 
 .brand { display: flex; align-items: center; }
-.logo { font-size: 1.5rem; font-weight: 700; letter-spacing: 0.06em; line-height: 1; }
+/* Classic high-contrast serif monogram in warm grey (white over the hero) */
+.logo {
+  font-family: "Times New Roman", Times, "Liberation Serif", Georgia, serif;
+  font-size: 2rem; font-weight: 400; letter-spacing: 0.02em; line-height: 1;
+  color: var(--logo, #7d7d7a);
+  transition: color var(--header-fade) ease;
+}
+.site-header:not(.is-solid):not(.nav-open) .logo { color: #fff; }
 
 /* Over a full-screen hero (home page) the header is fixed, transparent and
    white; lib.js adds .is-solid once the hero has scrolled out of view. */
