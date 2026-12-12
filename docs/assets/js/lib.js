@@ -114,10 +114,11 @@ export function renderChrome(site, activeKey, pageTitle) {
           <span class="logo" aria-hidden="true">${esc(site.logo || initials(site.name))}</span>
         </a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-          <span class="sr-only">Valmynd</span><span class="nav-toggle-bars"></span>
+          <span class="sr-only">Valmynd</span>
+          <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
         </button>
         <nav class="site-nav" id="site-nav" aria-label="Aðalvalmynd">
-          ${NAV_ITEMS.map((n) => `<a href="${n.href}"${n.key === activeKey ? ' aria-current="page"' : ''}>${n.label}</a>`).join('')}
+          ${NAV_ITEMS.map((n, i) => `<a href="${n.href}" style="--i:${i}"${n.key === activeKey ? ' aria-current="page"' : ''}>${n.label}</a>`).join('')}
         </nav>
       </div>`;
 
